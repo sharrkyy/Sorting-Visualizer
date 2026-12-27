@@ -6,7 +6,7 @@ This project highlights algorithmic knowledge and graphics programming — makin
 ---
 
 ## 🔑 Key Features
-- Visualizations for Bubble Sort, Insertion Sort, Selection Sort
+- Visualizations for Bubble Sort, Insertion Sort, Selection Sort, Merge Sort, Quick Sort
 - Real‑time animations with SFML graphics
 
 ---
