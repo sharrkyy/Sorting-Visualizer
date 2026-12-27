@@ -11,4 +11,6 @@ extern int selectedIdx, otherIdx;
 void bubble_sort(std::vector<int>& vec);
 void selection_sort(std::vector<int>& vec);
 void insertion_sort(std::vector<int>& vec);
+void mergeSort(std::vector<int>& vec);
+void quickSort(std::vector<int>& vec);
 

@@ -20,6 +20,8 @@ int main() {
     std::cout << "1. Bubble Sort" << std::endl;
     std::cout << "2. Insertion Sort" << std::endl;
     std::cout << "3. Selection Sort" << std::endl;
+    std::cout << "4. Merge Sort" << std::endl;
+    std::cout << "5. Quick Sort" << std::endl;
 
     int choice;
 
@@ -28,9 +30,9 @@ int main() {
         std::cout << "Enter your choice: ";
         std::cin >> choice;
 
-        if (choice >= 1 && choice <= 3) break;
+        if (choice >= 1 && choice <= 5) break;
 
-        if (choice < 1 || choice > 3) {
+        if (choice < 1 || choice > 5) {
             std::cout << "Oops, that's not possible. Try again, mate \n";
             continue;
         }
@@ -38,7 +40,9 @@ int main() {
 
     std::vector<void (*)(std::vector<int>&)> algorithms = { bubble_sort,
                                                             insertion_sort,
-                                                            selection_sort };
+                                                            selection_sort,
+                                                            mergeSort,
+                                                            quickSort };
 
     int numBars = 100;
     std::vector<int> bars;
