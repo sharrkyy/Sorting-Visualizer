@@ -122,7 +122,7 @@ static void mergeSort(std::vector<int>& vec, int st, int end) {
     }
 }
 
-void merge_sort(std::vector<int>& vec) {
+void mergeSort(std::vector<int>& vec) {
     if (!vec.empty()) {
         mergeSort(vec, 0, vec.size() - 1);
     }
@@ -156,7 +156,7 @@ static void quickSort(std::vector<int>& vec, int st, int end) {
     }
 }
 
-void quick_sort(std::vector<int>& vec) {
+void quickSort(std::vector<int>& vec) {
     if (!vec.empty()) {
         quickSort(vec, 0, vec.size() - 1);
     }
