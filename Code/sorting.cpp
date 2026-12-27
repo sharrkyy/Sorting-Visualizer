@@ -17,6 +17,8 @@ static void finishSort() {
     ready.release();
 }
 
+// --- BUBBLE SORT ---
+
 void bubble_sort(std::vector<int>& vec) {
 
     for (auto it = vec.begin(); it != vec.end() - 1; it++) {
@@ -38,6 +40,8 @@ void bubble_sort(std::vector<int>& vec) {
     finishSort();
 }
 
+// --- SELECTION SORT ---
+
 void selection_sort(std::vector<int>& vec) {
 
     for (auto it = vec.begin(); it != vec.end() - 1; it++) {
@@ -57,6 +61,8 @@ void selection_sort(std::vector<int>& vec) {
     finishSort();
 }
 
+// --- INSERTION SORT ---
+
 void insertion_sort(std::vector<int>& vec) {
 
     for (auto it = vec.begin() + 1; it != vec.end(); it++) {
@@ -74,5 +80,85 @@ void insertion_sort(std::vector<int>& vec) {
         *prev = curr;
     }
 
+    finishSort();
+}
+
+// --- MERGE SORT ---
+
+static void merge(std::vector<int>& vec, int st, int mid, int end) {
+    std::vector<int> temp;
+    int i = st;
+    int j = mid + 1;
+
+    while (i <= mid && j <= end) {
+        if (vec[i] <= vec[j]) {
+            temp.push_back(vec[i]);
+            i++;
+        } else {
+            temp.push_back(vec[j]);
+            j++;
+        }
+    }
+    while (i <= mid) {
+        temp.push_back(vec[i]);
+        i++;
+    }
+    while (j <= end) {
+        temp.push_back(vec[j]);
+        j++;
+    }
+    for (int idx = 0; idx < temp.size(); idx++) {
+        reportSwap(idx + st, idx + st);
+        vec[idx + st] = temp[idx];
+    }
+}
+
+static void mergeSort(std::vector<int>& vec, int st, int end) {
+    if (st < end) {
+        int mid = st + (end - st) / 2;
+        mergeSort(vec, st, mid);
+        mergeSort(vec, mid + 1, end);
+        merge(vec, st, mid, end);
+    }
+}
+
+void merge_sort(std::vector<int>& vec) {
+    if (!vec.empty()) {
+        mergeSort(vec, 0, vec.size() - 1);
+    }
+    finishSort();
+}
+
+// --- QUICK SORT ---
+
+static int partition(std::vector<int>& vec, int st, int end) {
+    int idx = st - 1;
+    int pivot = vec[end];
+
+    for (int j = st; j < end; j++) {
+        if (vec[j] <= pivot) {
+            idx++;
+            reportSwap(j, idx);
+            std::swap(vec[j], vec[idx]);
+        }
+    }
+    idx++;
+    reportSwap(end, idx);
+    std::swap(vec[end], vec[idx]);
+    return idx;
+}
+
+static void quickSort(std::vector<int>& vec, int st, int end) {
+    if (st < end) {
+        int pivIdx = partition(vec, st, end);
+        quickSort(vec, st, pivIdx - 1);
+        quickSort(vec, pivIdx + 1, end);
+    }
+}
+
+void quick_sort(std::vector<int>& vec) {
+    if (!vec.empty()) {
+        quickSort(vec, 0, vec.size() - 1);
+    }
     finishSort();
 }
